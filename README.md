@@ -1,70 +1,164 @@
-<<<<<<< HEAD
-# Sistem Informasi Pengaduan dan Layanan Mahasiswa
+# SISTEM INFORMASI PENGADUAN DAN LAYANAN MAHASISWA
 
-Starter project UAS menggunakan PHP Native, MySQL, HTML5, dan CSS3.
+Sistem Informasi Pengaduan dan Layanan Mahasiswa merupakan aplikasi berbasis web yang dikembangkan untuk memudahkan mahasiswa dalam menyampaikan pengaduan terkait permasalahan atau fasilitas kampus. Aplikasi ini dibangun menggunakan PHP Native, MySQL, HTML5, CSS3, dan JavaScript.
 
-## Persyaratan
-- Laragon
-- Apache
-- MySQL
-- PHP 7.4 atau lebih baru (disarankan PHP 8.x)
-- Visual Studio Code
+## 1. Teknologi yang Digunakan
 
-## Instalasi di Laragon
-1. Ekstrak folder `pengaduan-mahasiswa` ke `D:\laragon\www\`.
-2. Jalankan Laragon, lalu klik **Start All**.
-3. Buka phpMyAdmin atau HeidiSQL.
-4. Import file `database.sql`.
-5. Periksa konfigurasi database pada `config/koneksi.php`.
-   Pengaturan default Laragon biasanya: host `localhost`, user `root`, password kosong.
-6. Buka `http://localhost/pengaduan-mahasiswa/auth/register.php`.
-7. Daftarkan akun mahasiswa.
-8. Login melalui `http://localhost/pengaduan-mahasiswa/auth/login.php`.
+- **PHP Native** – Bahasa pemrograman untuk mengembangkan sistem.
+- **MySQL** – Database untuk menyimpan data pengguna, kategori, dan pengaduan.
+- **HTML5** – Membuat struktur halaman website.
+- **CSS3** – Mengatur tampilan dan desain antarmuka.
+- **JavaScript** – Mendukung interaksi pada halaman website.
+- **Laragon** – Web server lokal untuk menjalankan aplikasi.
+- **Visual Studio Code** – Editor untuk mengembangkan project.
 
-## Membuat akun admin
-1. Buat sementara file `buat_admin.php` di folder utama.
-2. Isi dengan kode berikut:
+## 2. Struktur Folder Project
 
-```php
-<?php
-require_once "config/koneksi.php";
+Berikut merupakan struktur direktori pada project Sistem Informasi Pengaduan dan Layanan Mahasiswa:
 
-$nama = "Administrator";
-$nim = NULL;
-$email = "admin@kampus.ac.id";
-$password = "Admin12345";
-$hash = password_hash($password, PASSWORD_DEFAULT);
-
-$stmt = mysqli_prepare($conn, "SELECT id FROM users WHERE email = ?");
-mysqli_stmt_bind_param($stmt, "s", $email);
-mysqli_stmt_execute($stmt);
-$result = mysqli_stmt_get_result($stmt);
-
-if (mysqli_num_rows($result) > 0) {
-    echo "Akun admin sudah tersedia.";
-} else {
-    $stmt = mysqli_prepare(
-        $conn,
-        "INSERT INTO users (nama, nim, email, password, role)
-         VALUES (?, ?, ?, ?, 'admin')"
-    );
-    mysqli_stmt_bind_param($stmt, "ssss", $nama, $nim, $email, $hash);
-    echo mysqli_stmt_execute($stmt)
-        ? "Akun admin berhasil dibuat."
-        : "Gagal membuat akun admin.";
-}
+```text
+PROYEKUASWEB_PENGADUANMAHASISWA/
+│
+├── admin/
+│   └── Berisi halaman dan proses pengelolaan sistem oleh admin.
+│
+├── akun/
+│   └── Berisi halaman yang berkaitan dengan pengaturan akun pengguna.
+│
+├── assets/
+│   └── Berisi file pendukung tampilan website,
+│       seperti CSS, JavaScript, gambar, dan aset lainnya.
+│
+├── auth/
+│   └── Berisi proses autentikasi pengguna,
+│       seperti login, registrasi, dan logout.
+│
+├── config/
+│   └── Berisi konfigurasi koneksi database
+│       dan pengaturan sistem.
+│
+├── includes/
+│   └── Berisi komponen atau file pendukung
+│       yang digunakan bersama pada beberapa halaman.
+│
+├── pages/
+│   └── Berisi halaman utama yang digunakan
+│       oleh mahasiswa dalam mengakses layanan pengaduan.
+│
+├── .gitignore
+│   └── Mengatur file dan folder yang tidak
+│       disertakan dalam proses Git.
+│
+├── buat_admin.php
+│   └── File bantuan untuk membuat akun administrator
+│       apabila diperlukan pada instalasi awal.
+│
+├── database.sql
+│   └── File SQL untuk membuat struktur database
+│       dan tabel yang dibutuhkan aplikasi.
+│
+├── index.php
+│   └── Halaman awal aplikasi ketika website diakses.
+│
+└── README.md
+    └── Dokumentasi project yang berisi informasi,
+        struktur folder, instalasi, dan fitur aplikasi.
 ```
 
-3. Buka `http://localhost/pengaduan-mahasiswa/buat_admin.php`.
-4. Setelah berhasil, segera hapus file `buat_admin.php`.
+### Penjelasan Struktur Folder
 
-Akun demo lokal:
+1. **admin/**: Digunakan untuk menyimpan halaman dan proses yang berkaitan dengan pengelolaan pengaduan oleh administrator.
+2. **akun/**: Digunakan untuk menyimpan halaman pengaturan akun pengguna.
+3. **assets/**: Menyimpan seluruh kebutuhan pendukung tampilan website, seperti stylesheet, script, dan gambar.
+4. **auth/**: Mengelola proses autentikasi, termasuk login dan registrasi pengguna.
+5. **config/**: Menyimpan konfigurasi aplikasi, terutama pengaturan koneksi ke database MySQL.
+6. **includes/**: Menyimpan komponen pendukung yang dapat digunakan kembali oleh halaman website.
+7. **pages/**: Menyimpan halaman yang digunakan mahasiswa untuk mengakses fitur pengaduan.
+
+## 3. Persyaratan Sistem
+
+Sebelum menjalankan aplikasi, pastikan perangkat telah memiliki:
+
+- Laragon.
+- Apache Web Server.
+- MySQL.
+- PHP versi 7.4 atau lebih baru (disarankan PHP 8.x).
+- Visual Studio Code atau editor kode lainnya.
+- Browser seperti Google Chrome atau Microsoft Edge.
+
+## 4. Instalasi dan Konfigurasi
+
+Ikuti langkah-langkah berikut untuk menjalankan aplikasi secara lokal:
+
+1. Letakkan folder `PROYEKUASWEB_PENGADUANMAHASISWA` di dalam direktori `D:\laragon\www\`.
+2. Jalankan aplikasi Laragon.
+3. Klik tombol **Start All** untuk mengaktifkan Apache dan MySQL.
+4. Buka phpMyAdmin atau HeidiSQL.
+5. Buat database sesuai nama database yang digunakan dalam konfigurasi aplikasi.
+6. Import file `database.sql` ke dalam database tersebut.
+7. Buka file `config/koneksi.php` untuk memeriksa konfigurasi koneksi database.
+8. Sesuaikan host, username, password, dan nama database dengan konfigurasi MySQL lokal.
+9. Buka browser dan akses alamat berikut:
+
+```text
+http://localhost/PROYEKUASWEB_PENGADUANMAHASISWA/
+```
+
+10. Setelah halaman utama tampil, pengguna dapat melanjutkan proses registrasi dan login sesuai hak aksesnya.
+
+## 5. Pembuatan Akun Administrator
+
+Apabila akun administrator belum tersedia, akun dapat dibuat menggunakan file bantuan `buat_admin.php` yang berada di direktori utama project.
+
+Langkah-langkah:
+
+1. Pastikan konfigurasi database sudah benar.
+2. Jalankan file `buat_admin.php` melalui browser.
+3. Periksa pesan yang ditampilkan untuk memastikan akun berhasil dibuat.
+4. Setelah akun administrator berhasil dibuat, hapus file bantuan tersebut demi keamanan aplikasi.
+
+Contoh akun administrator untuk pengujian lokal:
+
 - Email: `admin@kampus.ac.id`
 - Password: `Admin12345`
 
-Ganti password demo sebelum penggunaan nyata.
+**Catatan:** Ganti password bawaan sebelum penggunaan sebenarnya dan jangan membagikan kredensial administrator kepada pihak yang tidak berwenang.
 
-## Fitur
-- Mahasiswa: buat, lihat, cari, edit, dan hapus pengaduan (edit dan hapus saat status Pending). Upload foto JPG/PNG maksimal 2 MB.
-- Admin: statistik, cari dan filter, ubah status, beri tanggapan, hapus pengaduan, kelola kategori.
-- Keamanan: prepared statement, escape output, token CSRF, validasi upload.
+## 6. Fitur Aplikasi
+
+### A. Fitur Mahasiswa
+
+- Registrasi dan login akun mahasiswa.
+- Melihat dashboard mahasiswa.
+- Membuat pengaduan baru.
+- Melihat daftar pengaduan yang telah dikirim.
+- Mencari pengaduan.
+- Mengedit pengaduan selama status masih Pending.
+- Menghapus pengaduan selama status masih Pending.
+- Mengunggah foto pendukung pengaduan dengan format JPG/PNG maksimal 2 MB.
+- Melihat perkembangan status pengaduan.
+
+### B. Fitur Administrator
+
+- Login sebagai administrator.
+- Melihat dashboard dan statistik pengaduan.
+- Melihat seluruh pengaduan mahasiswa.
+- Mencari dan memfilter pengaduan.
+- Mengubah status pengaduan.
+- Memberikan tanggapan terhadap pengaduan.
+- Menghapus pengaduan.
+- Mengelola kategori pengaduan.
+
+## 7. Keamanan Sistem
+
+Aplikasi menerapkan beberapa mekanisme keamanan, antara lain:
+
+- Prepared Statement untuk membantu mencegah SQL Injection.
+- Escape Output untuk mengurangi risiko Cross-Site Scripting (XSS).
+- Token CSRF untuk membantu melindungi proses pengiriman formulir.
+- Validasi file upload berdasarkan format dan ukuran file.
+- Password disimpan menggunakan mekanisme hashing.
+
+## 8. Penutup
+
+Sistem Informasi Pengaduan dan Layanan Mahasiswa diharapkan dapat membantu meningkatkan efektivitas penyampaian pengaduan serta mempermudah administrator dalam mengelola dan menindaklanjuti permasalahan yang disampaikan oleh mahasiswa.
