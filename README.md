@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sistem Informasi Pengaduan dan Layanan Mahasiswa
 
 Starter project UAS menggunakan PHP Native, MySQL, HTML5, dan CSS3.
@@ -67,3 +68,7 @@ Ganti password demo sebelum penggunaan nyata.
 - Mahasiswa: buat, lihat, cari, edit, dan hapus pengaduan (edit dan hapus saat status Pending). Upload foto JPG/PNG maksimal 2 MB.
 - Admin: statistik, cari dan filter, ubah status, beri tanggapan, hapus pengaduan, kelola kategori.
 - Keamanan: prepared statement, escape output, token CSRF, validasi upload.
+=======
+# UAS_PEMOGRAMAN_WEBSITE
+PROYEK UAS WEBSITE
+>>>>>>> 9004f090201025e70c1ead09b7244527aef19bd2
